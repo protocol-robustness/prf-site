@@ -248,11 +248,20 @@ pnpm verify:flagship --export
 ```
 
 `verify:flagship` checks publication integrity and exact identity cross-links.
-For an independent reconstruction using the original PRF/prf-evm validator,
-use a separate checkout at the revision in the publication pin:
+The composed-settlement source revision recorded in its publication pin is no
+longer available in `prf-evm`; current branches contain different Gate E
+evidence and are not interchangeable with this fixture. The CI/deploy gate
+therefore checks the retained manifest, sidecar, validator projection and
+evidence hashes against the site publication pin. It does not rerun the old
+source validator or independently reproduce the EVM execution. The source
+validator and original replay commands remain documented in the retained
+evidence bundle, but cannot currently be rerun from the public `prf-evm` refs.
+
+If a complete archive of the pinned source becomes available, the historical
+validator can be rerun with:
 
 ```sh
-PRF_EVM_ROOT=/path/to/pinned-prf-evm pnpm verify:composed-pro-rata-publication
+python3 /path/to/pinned-prf-evm/scripts/verify-composed-pro-rata-v2.py
 ```
 
 The source validator and real local EVM/proof replay commands are retained in
@@ -305,8 +314,8 @@ pnpm verify:shortfall-evidence
 
 This command cross-checks the generated report against the publication-pinned
 manifest, projection, proof, funding observation, replay outputs, runtime log,
-state snapshots and transfer observations. The independent source/EVM replay
-still requires the pinned prf-evm checkout described above; the dossier command
+state snapshots and transfer observations. An independent source/EVM replay
+requires the unavailable historical `prf-evm` revision; the dossier command
 does not execute Solidity or verify a proof anew. The report is available at
 `/evidence/reports/composed-pro-rata-v2-forensic-dossier.v1.json` and identifies
 itself as a presentation projection rather than canonical evidence.
