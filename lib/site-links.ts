@@ -17,8 +17,8 @@ export const EXECUTABLE_NOTEBOOK_BASE =
     ? ('/lab/notebooks' as const) // static Clerk build composed by bb demo:public-lab
     : ('http://localhost:7777/notebooks' as const) // live Clerk dev server
 
-// The published Cleanroom Clerk export is checked into public/cleanroom and is
-// included in this site's static export.
+// The Cleanroom notebook is served by the live Clerk proxy under this prefix.
+// Use a native anchor so the browser navigates to the proxy route directly.
 export const CLEANROOM_BASE = '/cleanroom/notebooks' as const
 
 export const navItems = [
@@ -27,7 +27,7 @@ export const navItems = [
   { label: 'Use Cases', href: '/use-cases' },
   { label: 'Demos', href: '/demos' },
   { label: 'Notebooks', href: '/notebooks' },
-  { label: 'Cleanroom', href: `${CLEANROOM_BASE}/not_admitted/index.html`, staticDocument: true },
+  { label: 'Cleanroom', href: `${CLEANROOM_BASE}/not_admitted`, staticDocument: true },
   { label: 'Benchmarks', href: '/benchmarks' },
   { label: 'Research', href: '/research' },
 ] as const

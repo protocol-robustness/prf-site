@@ -154,11 +154,11 @@ distinguishes three different surfaces:
 - **Published notebooks (`/notebooks/`)** are deterministic static exports
   committed under `public/notebooks/`. `pnpm verify:flagship` checks that the
   pinned settlement export matches its publication pin.
-- **Cleanroom notebook (`/cleanroom/notebooks/not_admitted/`)** is a committed
-  Clerk export under `public/cleanroom/`. Its adjacent `SOURCE.md` records the
-  source repository, revision and build command. Because it is part of `public/`,
-  it is included in the site build and its navigation link is checked with the
-  other internal links.
+- **Cleanroom notebook (`/cleanroom/notebooks/not_admitted`)** is served through
+  the live Clerk proxy. The native link omits `index.html` because Clerk resolves
+  notebook routes by name. A retained static export under `public/cleanroom/`
+  records its source repository, revision and build command; CloudFront routes
+  `/cleanroom/*` to the live notebook service.
 - **Executable notebooks (`/lab/notebooks/`)** are composed into `out/lab/`
   after `pnpm build` by the PRF repository. Demo “Inspect … notebook” links
   point there in production. Until that separate build is composed, those links
@@ -217,8 +217,8 @@ directory-index resolution behind OAC. Manual deploys from a laptop:
 `assurance-lab-terraform/scripts/publish_site.sh out`.
 
 Not yet automated in CI: composing `out/lab/` (the executable Clerk notebook
-build) after `pnpm build`. The deploy workflow warns when that tree is absent;
-the published Cleanroom notebook is already included in the static export.
+build) after `pnpm build`. The deploy workflow warns when that tree is absent.
+Cleanroom is served by its live proxy and is separate from the static export.
 
 ## Shortfall flagship
 

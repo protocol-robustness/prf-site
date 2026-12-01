@@ -66,7 +66,7 @@ export default function NotebooksPage() {
       </div>
 
       <p className={styles.scope}>
-        <strong>Cleanroom notebook:</strong> inspect the not-admitted corpus at its published route: <a href={`${CLEANROOM_BASE}/not_admitted/index.html`}>Open the cleanroom notebook →</a>
+        <strong>Cleanroom notebook:</strong> inspect the not-admitted corpus through the live Clerk route: <a href={`${CLEANROOM_BASE}/not_admitted`}>Open the cleanroom notebook →</a>
       </p>
       <p className={styles.scope}>
         These are published static exports, not the executable notebooks. To run

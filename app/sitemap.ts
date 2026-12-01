@@ -13,7 +13,7 @@ const routes = [
   '/assurance',
   '/security',
   '/notebooks',
-  '/cleanroom/notebooks/not_admitted/index.html',
+  '/cleanroom/notebooks/not_admitted',
   '/use-cases/stablecoins',
   '/use-cases/auditability',
   '/demos/can-anyone-verify-the-research',
