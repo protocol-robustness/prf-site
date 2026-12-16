@@ -23,6 +23,7 @@ export const CLEANROOM_BASE = '/cleanroom/notebooks' as const
 
 export const navItems = [
   { label: 'Home', href: '/' },
+  { label: 'PRF Live', href: '/live' },
   { label: 'Framework', href: '/framework' },
   { label: 'Use Cases', href: '/use-cases' },
   { label: 'Demos', href: '/demos' },

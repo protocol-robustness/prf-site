@@ -1,0 +1,204 @@
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 5rem;
+}
+
+.hero {
+  max-width: 850px;
+  margin: 0 auto 4rem;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  margin: 0 0 1.25rem;
+  max-width: 16ch;
+}
+
+.lede,
+.sectionIntro > p:last-child {
+  color: var(--fg-secondary);
+  font-size: 1.12rem;
+  line-height: 1.65;
+  max-width: 68ch;
+}
+
+.fixture {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.fixture span,
+.status {
+  color: var(--fg-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fixture strong {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1.2rem;
+}
+
+.fixture p,
+.note {
+  color: var(--fg-secondary);
+  line-height: 1.55;
+  margin: 0.65rem 0 0;
+}
+
+.journeys,
+.more {
+  margin: 0 0 4rem;
+}
+
+.sectionIntro {
+  margin-bottom: 1.35rem;
+}
+
+.sectionIntro h2,
+.scope h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.sectionIntro > p:last-child {
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
+.journeyGrid,
+.experienceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.journey,
+.experience {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 1.5rem;
+}
+
+.number {
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.audience {
+  color: var(--fg-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0.8rem 0 0;
+  text-transform: uppercase;
+}
+
+.journey h3,
+.experience h3 {
+  font-size: 1.35rem;
+  margin: 0.55rem 0;
+}
+
+.journey > p:not(.audience):not(.note),
+.experience > p {
+  color: var(--fg-secondary);
+  line-height: 1.55;
+  margin: 0 0 0.75rem;
+}
+
+.journey ul {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
+  margin: 0.3rem 0 0.5rem;
+  padding: 0;
+}
+
+.journey li a,
+.experience > a {
+  color: var(--primary);
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.note {
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+.experienceGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.experience > p {
+  flex: 1;
+  margin-top: 0.35rem;
+}
+
+.status {
+  color: var(--fg-secondary);
+  font-size: 0.68rem;
+}
+
+.scope {
+  max-width: 850px;
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.scope h2 {
+  font-size: 1.3rem;
+}
+
+.scope p {
+  color: var(--fg-secondary);
+  line-height: 1.65;
+  max-width: 75ch;
+}
+
+@media (max-width: 850px) {
+  .journeyGrid,
+  .experienceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .page {
+    padding: 2.5rem 1rem 3rem;
+  }
+
+  .journeyGrid,
+  .experienceGrid {
+    grid-template-columns: 1fr;
+  }
+}
